@@ -98,7 +98,7 @@ jobs:
           # - { target: x86_64-pc-windows-gnu       , os: windows-2022                  }
           - {
               target: x86_64-pc-windows-msvc,
-              os: windows-2022,
+              os: rd-win-build,
               arch: x86_64,
               flutter-arch: x64,
               vcpkg-triplet: x64-windows-static,
@@ -241,7 +241,9 @@ jobs:
           flutter precache --windows
           Invoke-WebRequest -Uri https://github.com/rustdesk/engine/releases/download/main/windows-x64-release.zip -OutFile windows-x64-release.zip
           Expand-Archive -Path windows-x64-release.zip -DestinationPath windows-x64-release
-          mv -Force windows-x64-release/*  C:/hostedtoolcache/windows/flutter/stable-${{ env.FLUTTER_VERSION }}-x64/bin/cache/artifacts/engine/windows-x64-release/
+          $flutterRoot = "${{ steps.flutter.outputs['CACHE-PATH'] }}"
+          Write-Host "Flutter root: $flutterRoot"
+          mv -Force windows-x64-release/*  "$flutterRoot/bin/cache/artifacts/engine/windows-x64-release/"
 
       - name: Patch flutter
         if: ${{ matrix.job.arch == 'x86_64' && env.SKIP_BUILD != 'true' }}
